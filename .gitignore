@@ -1,0 +1,6 @@
+.claude/settings.local.json
+.lavish/
+.lavish-axi/
+*.lavish.html
+.DS_Store
+Thumbs.db

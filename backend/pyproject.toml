@@ -1,0 +1,39 @@
+[project]
+name = "life-planner-api"
+version = "0.1.0"
+description = "Backend API for Life Planner (scheduling + gym personalization)"
+authors = [
+    { name = "ArrayPowerPlay", email = "giadinhtranspy@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+    "httpx>=0.29.0",
+    "itsdangerous>=2.2.0",
+    "py-vapid>=1.9.6",
+    "pydantic-settings>=2.16.3",
+    "python-dateutil>=4.0.0",
+    "pywebpush>=2.5.0",
+    "sqlalchemy>=2.1.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI dependencies are declared as default arguments (Depends/Query) by design.
+"app/routers/*.py" = ["B008"]
